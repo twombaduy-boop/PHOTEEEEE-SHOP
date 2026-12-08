@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHOTEEEEE SHOP | ARK: Ultimate Mobile Edition Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tek: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        tek: {
+                            bg: '#090d16',
+                            card: '#0f172a',
+                            cyan: '#00f0ff',
+                            gold: '#ffd700',
+                            purple: '#b026ff',
+                            border: 'rgba(0, 240, 255, 0.2)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(176, 38, 255, 0.09) 0%, transparent 45%),
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism & Tek Borders */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, 0.18);
+        }
+
+        .dino-card {
+            background: linear-gradient(145deg, rgba(17, 25, 46, 0.94), rgba(9, 13, 22, 0.98));
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .dino-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 240, 255, 0.65);
+            box-shadow: 0 10px 28px -6px rgba(0, 240, 255, 0.22), 0 0 12px rgba(0, 240, 255, 0.12);
+        }
+
+        .dino-card.tier-15k:hover {
+            border-color: rgba(56, 189, 248, 0.7);
+            box-shadow: 0 10px 28px -6px rgba(56, 189, 248, 0.25);
+        }
+
+        .dino-card.tier-20k:hover {
+            border-color: rgba(176, 38, 255, 0.75);
+            box-shadow: 0 10px 28px -6px rgba(176, 38, 255, 0.28);
+        }
+
+        .dino-card.tier-25k:hover {
+            border-color: rgba(244, 63, 94, 0.75);
+            box-shadow: 0 10px 28px -6px rgba(244, 63, 94, 0.28);
+        }
+
+        .dino-card.tier-30k:hover {
+            border-color: rgba(255, 215, 0, 0.8);
+            box-shadow: 0 10px 28px -6px rgba(255, 215, 0, 0.3);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+        }
+
+        .neon-text-gold {
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.55);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Navbar / Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-purple-600 p-[2px] shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-[#090d16] rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-dragon text-cyan-400 text-lg sm:text-xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-tek font-black text-base sm:text-xl tracking-wider bg-gradient-to-r from-cyan-300 via-white to-amber-300 bg-clip-text text-transparent block leading-none">
+                        PHOTEEEEE SHOP
+                    </span>
+                    <span class="text-[10px] sm:text-xs text-cyan-400/80 font-medium tracking-widest uppercase mt-0.5 block">
+                        ARK Ultimate Mobile Store
+                    </span>
+                </div>
+            </a>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://wa.me/6287788082000?text=Halo%20Admin%20PHOTEEEEE%20SHOP,%20saya%20mau%20tanya-tanya%20seputar%20Dino%20ARK!" target="_blank" rel="noopener noreferrer"
+                   class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Chat Admin</span>
+                </a>
+
+                <!-- Cart Trigger Button -->
+                <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-600/20 hover:from-cyan-500/30 hover:to-purple-600/30 border border-cyan-400/40 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/10 transition active:scale-95">
+                    <i class="fa-solid fa-cart-shopping text-cyan-400"></i>
+                    <span class="hidden sm:inline">Keranjang</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-cyan-400 text-slate-950 font-tek font-bold text-xs">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-8 pb-6 sm:pt-12 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-cyan-400/25 shadow-2xl">
+            <!-- Decorative Glow Orbs -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold mb-4">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>READY STOCK • PROSES CEPAT & AMAN</span>
+                </div>
+
+                <h1 class="font-tek text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-wide">
+                    PHOTEEEEE <span class="text-cyan-400 neon-text-cyan">SHOP</span>
+                </h1>
+                <p class="mt-2 font-tek text-xs sm:text-base text-amber-300/95 tracking-wider uppercase">
+                    ARK: Ultimate Mobile Edition Store — 5 Tier Lengkap (10K – 30K)
+                </p>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                    Katalog terlengkap mulai dari Reguler (10K), Spesial &amp; DLC (15K), Varian Tek / Aberrant / Corrupted / X &amp; R-Series (20K), Alpha &amp; M.E.K (25K), hingga Boss Titans (30K). Pilih dino favoritmu dan checkout langsung via WhatsApp!
+                </p>
+
+                <!-- Quick Price Tier Stats -->
+                <div class="mt-6 grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+                    <div class="rounded-2xl bg-slate-900/85 border border-cyan-500/25 p-2.5 text-center">
+                        <div class="font-tek font-bold text-base sm:text-lg text-white" id="stat-total">0</div>
+                        <div class="text-[10px] sm:text-xs text-slate-400">Total Dino</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/85 border border-cyan-400/30 p-2.5 text-center">
+                        <div class="font-tek font-bold text-base sm:text-lg text-cyan-400">10K</div>
+                        <div class="text-[10px] sm:text-xs text-slate-400">Reguler</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/85 border border-sky-400/30 p-2.5 text-center">
+                        <div class="font-tek font-bold text-base sm:text-lg text-sky-400">15K</div>
+                        <div class="text-[10px] sm:text-xs text-slate-400">Spesial/DLC</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/85 border border-purple-400/35 p-2.5 text-center">
+                        <div class="font-tek font-bold text-base sm:text-lg text-purple-400">20K</div>
+                        <div class="text-[10px] sm:text-xs text-slate-400">Tek/Var/Cor</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/85 border border-rose-400/35 p-2.5 text-center">
+                        <div class="font-tek font-bold text-base sm:text-lg text-rose-400">25K</div>
+                        <div class="text-[10px] sm:text-xs text-slate-400">Alpha/MEK</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/85 border border-amber-400/40 p-2.5 text-center">
+                        <div class="font-tek font-bold text-base sm:text-lg text-amber-400">30K</div>
+                        <div class="text-[10px] sm:text-xs text-slate-400">Titans</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Category Filter Bar -->
+    <section class="sticky top-16 sm:top-20 z-30 py-3 px-4 sm:px-6 lg:px-8 bg-[#090d16]/95 backdrop-blur-md border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto space-y-2.5">
+            <div class="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-xl">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400/80 text-sm"></i>
+                    <input type="text" id="search-input" placeholder="Cari dino (contoh: Tek Rex, Shadowmane, King Titan, X-Spino)..."
+                           class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/25 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 text-sm text-white placeholder-slate-400 transition">
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Price Tier Filter Buttons -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
+                    <button onclick="setTierFilter('all')" id="tier-btn-all"
+                            class="tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-cyan-400 text-slate-950 border-cyan-400 shadow-md shadow-cyan-400/20">
+                        Semua (<span id="count-all">0</span>)
+                    </button>
+                    <button onclick="setTierFilter('10000')" id="tier-btn-10000"
+                            class="tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/90 text-slate-300 border-slate-700 hover:border-cyan-400/50">
+                        10K (<span id="count-10000">0</span>)
+                    </button>
+                    <button onclick="setTierFilter('15000')" id="tier-btn-15000"
+                            class="tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/90 text-slate-300 border-slate-700 hover:border-sky-400/50">
+                        15K (<span id="count-15000">0</span>)
+                    </button>
+                    <button onclick="setTierFilter('20000')" id="tier-btn-20000"
+                            class="tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/90 text-slate-300 border-slate-700 hover:border-purple-400/50">
+                        20K (<span id="count-20000">0</span>)
+                    </button>
+                    <button onclick="setTierFilter('25000')" id="tier-btn-25000"
+                            class="tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/90 text-slate-300 border-slate-700 hover:border-rose-400/50">
+                        25K (<span id="count-25000">0</span>)
+                    </button>
+                    <button onclick="setTierFilter('30000')" id="tier-btn-30000"
+                            class="tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/90 text-slate-300 border-slate-700 hover:border-amber-400/50">
+                        30K Titans (<span id="count-30000">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Variant Sub-Tags -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <span class="text-[11px] text-slate-500 font-semibold mr-1 whitespace-nowrap"><i class="fa-solid fa-tags text-cyan-400 mr-1"></i>Varian:</span>
+                <button onclick="setSubTag('all')" id="subtag-all" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition">Semua Varian</button>
+                <button onclick="setSubTag('Tek')" id="subtag-Tek" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">Tek</button>
+                <button onclick="setSubTag('Aberrant')" id="subtag-Aberrant" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">Aberrant</button>
+                <button onclick="setSubTag('Corrupted')" id="subtag-Corrupted" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">Corrupted</button>
+                <button onclick="setSubTag('X-')" id="subtag-X-" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">X-Variant</button>
+                <button onclick="setSubTag('R-')" id="subtag-R-" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">R-Variant</button>
+                <button onclick="setSubTag('Alpha')" id="subtag-Alpha" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">Alpha</button>
+                <button onclick="setSubTag('Titan')" id="subtag-Titan" class="subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">Titans</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Result Info -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <p class="text-xs sm:text-sm text-slate-400">
+                Menampilkan <span id="showing-count" class="text-cyan-400 font-bold">0</span> dari <span id="filtered-total-count" class="text-white font-semibold">0</span> dinosaurus
+            </p>
+            <div class="text-[11px] text-slate-400 flex items-center gap-2">
+                <i class="fa-brands fa-google text-cyan-400"></i>
+                <span>Klik gambar atau ikon Google pada kartu untuk melihat detail foto</span>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-5">
+            <!-- Cards injected via JavaScript -->
+        </div>
+
+        <!-- Load More Button for Smooth Mobile Performance -->
+        <div id="load-more-container" class="hidden mt-8 text-center">
+            <button onclick="loadMoreItems()" class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/40 text-cyan-300 font-tek font-bold text-xs sm:text-sm tracking-wider shadow-lg transition active:scale-95">
+                <i class="fa-solid fa-angles-down mr-2"></i>TAMPILKAN LEBIH BANYAK (<span id="remaining-count">0</span> LAGI)
+            </button>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden py-16 text-center glass-panel rounded-3xl mt-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800/80 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mb-4">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="font-tek text-lg font-bold text-white">Dino Tidak Ditemukan</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Coba kata kunci lain atau reset filter kategori untuk melihat semua koleksi dinosaurus.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-semibold text-sm hover:bg-cyan-300 transition">
+                Reset Pencarian
+            </button>
+        </div>
+    </main>
+
+    <!-- Image Preview Modal -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closePreviewModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-md glass-panel rounded-3xl p-5 border border-cyan-400/35 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <span id="preview-tier-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase border">TIER</span>
+                <button onclick="closePreviewModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="w-full h-60 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center p-3 overflow-hidden mb-4">
+                <img id="preview-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-xl">
+            </div>
+            <h3 id="preview-title" class="font-tek text-lg font-bold text-white">Nama Dino</h3>
+            <div id="preview-price" class="font-tek text-xl font-black text-amber-400 mt-0.5">Rp 0</div>
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+                <a id="preview-google-link" href="#" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-google text-cyan-400"></i>
+                    <span>Lihat di Google</span>
+                </a>
+                <button id="preview-add-btn"
+                        class="py-2.5 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>+ Keranjang</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Mobile Cart Bar (appears when cart > 0) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-30 hidden transition-all duration-300">
+        <button onclick="toggleCart(true)" class="w-full p-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-2xl shadow-cyan-500/30 flex items-center justify-between border border-cyan-200/50 active:scale-98">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-slate-950/20 flex items-center justify-center text-slate-950">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <div class="text-left">
+                    <div class="text-xs font-semibold opacity-90"><span id="floating-qty">0</span> Item di Keranjang</div>
+                    <div class="font-tek text-sm sm:text-base font-black" id="floating-total">Rp 0</div>
+                </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-950 text-cyan-300 text-xs font-tek font-bold">
+                CHECKOUT <i class="fa-solid fa-arrow-right ml-1"></i>
+            </span>
+        </button>
+    </div>
+
+    <!-- Shopping Cart Drawer Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#0b1120] border-l border-cyan-500/30 shadow-2xl flex flex-col">
+            <!-- Drawer Header -->
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-cart-shopping text-cyan-400 text-lg"></i>
+                    <h2 class="font-tek font-bold text-base sm:text-lg text-white">KERANJANG ORDER</h2>
+                </div>
+                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                <!-- Cart Items Container -->
+                <div id="cart-items-list" class="space-y-3">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Optional Order Notes Form -->
+                <div id="checkout-form-section" class="hidden pt-4 border-t border-slate-800 space-y-3">
+                    <div class="text-xs font-tek uppercase tracking-wider text-cyan-400">Detail Tambahan (Opsional)</div>
+                    <div>
+                        <label for="input-ign" class="block text-xs text-slate-300 mb-1">Nama Server / IGN (In-Game Name)</label>
+                        <input type="text" id="input-ign" placeholder="Contoh: Server Asia PvE / SurvivorPro"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label for="input-notes" class="block text-xs text-slate-300 mb-1">Catatan Warna / Request Custom</label>
+                        <textarea id="input-notes" rows="2" placeholder="Contoh: Request warna Full Black Cyan / Mutasi tinggi..."
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drawer Footer -->
+            <div id="cart-footer" class="hidden p-4 sm:p-5 border-t border-slate-800 bg-slate-900/90 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-400">Total Item:</span>
+                    <span id="cart-total-qty" class="font-semibold text-white">0 Dino</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-200">Total Pembayaran:</span>
+                    <span id="cart-total-price" class="font-tek text-xl font-black text-amber-400 neon-text-gold">Rp 0</span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 pt-1">
+                    <button onclick="clearCart()" title="Kosongkan Keranjang"
+                            class="col-span-1 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 font-semibold text-xs flex items-center justify-center transition">
+                        <i class="fa-solid fa-trash-can text-base"></i>
+                    </button>
+                    <button onclick="checkoutWhatsApp()"
+                            class="col-span-3 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition active:scale-98">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Checkout via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-[#060911] py-8 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="font-tek font-bold text-base text-white">PHOTEEEEE SHOP</div>
+                <p class="text-xs text-slate-400 mt-1">ARK: Ultimate Mobile Edition Store • Custom Dino &amp; Tek Gear</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/6287788082000" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/25 text-xs text-cyan-300 font-medium transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                    <span>WhatsApp: 0877-8808-2000</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Konfigurasi Toko & Nomor WhatsApp Tujuan
+         */
+        const STORE_NAME = "PHOTEEEEE SHOP";
+        const WA_NUMBER = "6287788082000";
+
+        /**
+         * Katalog Lengkap 5 Tier Harga (10K, 15K, 20K, 25K, 30K)
+         */
+        const TIER_10K = [
+            "Ankylosaurus", "Araneo", "Arthropluera", "Baryonyx", "Beelzebufo",
+            "Brontosaurus", "Carbonemys", "Carnotaurus", "Castoroides", "Chalicotherium",
+            "Compy", "Daeodon", "Dilophosaur", "Dimetrodon", "Diplodocus",
+            "Dire Bear", "Direwolf", "Dodo", "Doedicurus", "Dung Beetle",
+            "Equus", "Gallimimus", "Giganotosaurus", "Gigantopithecus", "Hyaenodon",
+            "Iguanodon", "Kaprosuchus", "Kentrosaurus", "Leech", "Lystrosaurus",
+            "Mammoth", "Megalania", "Megalosaurus", "Megatherium", "Mesopithecus",
+            "Microraptor", "Moschops", "Oviraptor", "Ovis", "Pachycephalosaurus",
+            "Pachyrhinosaurus", "Paraceratherium", "Parasaur", "Pegomastax", "Phiomia",
+            "Procoptodon", "Pulmonoscorpius", "Purlovia", "Raptor", "Rex",
+            "Sabertooth", "Sarco", "Spino", "Stegosaurus", "Terror Bird",
+            "Therizinosaurus", "Thylacoleo", "Titanoboa", "Titanomyrma (Drone)", "Titanosaur",
+            "Triceratops", "Troodon", "Woolly Rhino", "Yutyrannus", "Archaeopteryx",
+            "Argentavis", "Dimorphodon", "Ichthyornis", "Meganeura", "Onyc",
+            "Pelagornis", "Pteranodon", "Quetzal", "Rhyniognatha", "Tapejara",
+            "Titanomyrma (Soldier)", "Ammonite", "Anglerfish", "Basilosaurus", "Cnidaria",
+            "Coelacanth", "Diplocaulus", "Dunkleosteus", "Electrophorus", "Eurypterid",
+            "Hesperornis", "Ichthyosaurus", "Kairuku", "Leedsichthys", "Liopleurodon",
+            "Manta", "Megalodon", "Megapiranha", "Mosasaurus", "Otter",
+            "Plesiosaur", "Sabertooth Salmon", "Trilobite", "Tusoteuthis", "Astrodelphis"
+        ];
+
+        const TIER_15K = [
+            "Deathworm", "Jerboa", "Jug Bug (Oil & Water)", "Mantis", "Morellatops",
+            "Rock Elemental", "Thorny Dragon", "Lymantria", "Phoenix", "Vulture",
+            "Griffin", "Basilisk", "Bulbdog", "Glowtail", "Karkinos",
+            "Nameless", "Ravager", "Reaper (King & Queen)", "Rock Drake", "Roll Rat",
+            "Shinehorn", "Featherlight", "Glowbug", "Seeker", "Defense Unit",
+            "Enforcer", "Gacha", "Gasbags", "Managarmr", "Velonasaur",
+            "Snow Owl", "Bloodstalker", "Ferox", "Magmasaur", "Astrocetus",
+            "Insect Swarm", "Maewing", "Noglin", "Shadowmane", "Rubble Golem"
+        ];
+
+        const TIER_20K = [
+            "Tek Parasaur", "Tek Raptor", "Tek Rex", "Tek Stegosaurus", "Tek Quetzal",
+            "Tek Triceratops", "Tek Stryder", "Unicorn", "Corrupted Arthropluera", "Corrupted Carnotaurus",
+            "Corrupted Chalicotherium", "Corrupted Dilophosaur", "Corrupted Giganotosaurus", "Corrupted Paraceratherium", "Corrupted Raptor",
+            "Corrupted Reaper King", "Corrupted Rex", "Corrupted Rock Drake", "Corrupted Spino", "Corrupted Stegosaurus",
+            "Corrupted Triceratops", "Aberrant Achatina", "Aberrant Ankylosaurus", "Aberrant Araneo", "Aberrant Arthropluera",
+            "Aberrant Baryonyx", "Aberrant Beelzebufo", "Aberrant Carbonemys", "Aberrant Carnotaurus", "Aberrant Dimetrodon",
+            "Aberrant Diplodocus", "Aberrant Dire Bear", "Aberrant Dodo", "Aberrant Doedicurus", "Aberrant Dung Beetle",
+            "Aberrant Equus", "Aberrant Gigantopithecus", "Aberrant Iguanodon", "Aberrant Lystrosaurus", "Aberrant Megalania",
+            "Aberrant Megalosaurus", "Aberrant Moschops", "Aberrant Ovis", "Aberrant Paraceratherium", "Aberrant Parasaur",
+            "Aberrant Pulmonoscorpius", "Aberrant Purlovia", "Aberrant Raptor", "Aberrant Sarco", "Aberrant Spino",
+            "Aberrant Stegosaurus", "Aberrant Titanoboa", "Aberrant Dimorphodon", "Aberrant Meganeura", "Aberrant Anglerfish",
+            "Aberrant Cnidaria", "Aberrant Coelacanth", "Aberrant Diplocaulus", "Aberrant Electrophorus", "Aberrant Manta",
+            "Aberrant Megapiranha", "Aberrant Otter", "Aberrant Sabertooth Salmon", "Aberrant Trilobite", "Enraged Corrupted Rex",
+            "Enraged Triceratops", "Corrupted Dimorphodon", "Corrupted Pteranodon", "Corrupted Wyvern", "X-Allosaurus",
+            "X-Ankylosaurus", "X-Baryonyx", "X-Paraceratherium", "X-Raptor", "X-Rex",
+            "X-Rock Elemental", "X-Sabertooth", "X-Spino", "X-Triceratops", "X-Woolly Rhino",
+            "X-Yutyrannus", "X-Argentavis", "X-Tapejara", "Megachelon", "X-Basilosaurus",
+            "X-Dunkleosteus", "X-Ichthyosaurus", "X-Megalodon", "X-Mosasaurus", "X-Otter",
+            "R-Allosaurus", "R-Brontosaurus", "R-Carbonemys", "R-Carnotaurus", "R-Daeodon",
+            "R-Dilophosaur", "R-Dire Bear", "R-Direwolf", "R-Equus", "R-Gasbags",
+            "R-Giganotosaurus", "R-Megatherium", "R-Parasaur", "R-Procoptodon", "R-Reaper King",
+            "R-Reaper Queen", "R-Thylacoleo", "R-Velonasaur", "R-Quetzal", "R-Snow Owl"
+        ];
+
+        const TIER_25K = [
+            "Alpha Deathworm", "Alpha Fire Wyvern", "M.E.K", "Summoner"
+        ];
+
+        const TIER_30K = [
+            "Desert Titan", "Forest Titan", "Ice Titan", "King Titan"
+        ];
+
+        /**
+         * Membangun katalog terstruktur dari kelima tier harga
+         */
+        const PRODUCTS = [
+            ...TIER_10K.map((name, idx) => ({
+                id: `t10-${idx}`,
+                name,
+                price: 10000,
+                tierLabel: 'Tier 10K',
+                cardClass: '',
+                badgeClass: 'bg-cyan-400/15 text-cyan-300 border-cyan-400/40',
+                priceClass: 'text-cyan-400'
+            })),
+            ...TIER_15K.map((name, idx) => ({
+                id: `t15-${idx}`,
+                name,
+                price: 15000,
+                tierLabel: 'Tier 15K',
+                cardClass: 'tier-15k',
+                badgeClass: 'bg-sky-400/15 text-sky-300 border-sky-400/40',
+                priceClass: 'text-sky-400'
+            })),
+            ...TIER_20K.map((name, idx) => ({
+                id: `t20-${idx}`,
+                name,
+                price: 20000,
+                tierLabel: 'Tier 20K',
+                cardClass: 'tier-20k',
+                badgeClass: 'bg-purple-400/15 text-purple-300 border-purple-400/40',
+                priceClass: 'text-purple-400'
+            })),
+            ...TIER_25K.map((name, idx) => ({
+                id: `t25-${idx}`,
+                name,
+                price: 25000,
+                tierLabel: 'Tier 25K',
+                cardClass: 'tier-25k',
+                badgeClass: 'bg-rose-400/15 text-rose-300 border-rose-400/40',
+                priceClass: 'text-rose-400'
+            })),
+            ...TIER_30K.map((name, idx) => ({
+                id: `t30-${idx}`,
+                name,
+                price: 30000,
+                tierLabel: 'Tier 30K',
+                cardClass: 'tier-30k',
+                badgeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/40',
+                priceClass: 'text-amber-400'
+            }))
+        ];
+
+        // State Aplikasi
+        let activeTier = 'all';
+        let activeSubTag = 'all';
+        let searchQuery = '';
+        let visibleLimit = 40;
+        const PAGE_SIZE = 40;
+        let cart = {}; // Format: { [productId]: quantity }
+
+        /**
+         * Format Rupiah Indonesia
+         */
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        /**
+         * URL Pencarian Google Images untuk tiap spesies ARK
+         */
+        function getGoogleImagesSearchUrl(name) {
+            return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' ARK Survival Evolved')}`;
+        }
+
+        /**
+         * Resolver Gambar Web Dinamis (mengambil thumbnail real-time untuk seluruh varian Tek, Aberrant, Corrupted, X-, R-, Alpha, Titans)
+         */
+        function getDinoWebImageUrl(name) {
+            const cleanQuery = `${name} ARK Survival Evolved creature`;
+            return `https://tse2.mm.bing.net/th?q=${encodeURIComponent(cleanQuery)}&w=320&h=320&c=7&rs=1&p=0`;
+        }
+
+        /**
+         * Fallback visual bergaya ARK Tek Neon jika gambar gagal dimuat
+         */
+        function handleImageError(imgElement, dinoName, price) {
+            const container = imgElement.parentElement;
+            const initials = dinoName
+                .split(/[\s()&-]+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(word => word[0].toUpperCase())
+                .join('');
+
+            const isHighTier = price >= 20000;
+            const gradientClass = isHighTier
+                ? 'from-purple-500/25 via-amber-500/20 to-slate-900 border-purple-400/35 text-amber-300'
+                : 'from-cyan-500/25 via-blue-600/25 to-slate-900 border-cyan-400/30 text-cyan-300';
+
+            container.innerHTML = `
+                <div class="w-full h-full rounded-xl bg-gradient-to-br ${gradientClass} border flex flex-col items-center justify-center p-2 relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:10px_10px]"></div>
+                    <i class="fa-solid ${isHighTier ? 'fa-dragon' : 'fa-dna'} text-2xl sm:text-3xl mb-1 opacity-90"></i>
+                    <span class="font-tek font-black text-base sm:text-lg tracking-widest">${initials}</span>
+                    <span class="text-[9px] uppercase tracking-wider opacity-70 mt-0.5">ARK SPECIMEN</span>
+                </div>
+            `;
+        }
+
+        /**
+         * Mendapatkan daftar produk sesuai filter aktif
+         */
+        function getFilteredProducts() {
+            return PRODUCTS.filter(item => {
+                const matchesTier = activeTier === 'all' || String(item.price) === activeTier;
+                const matchesSubTag = activeSubTag === 'all' || item.name.toLowerCase().includes(activeSubTag.toLowerCase());
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesTier && matchesSubTag && matchesSearch;
+            });
+        }
+
+        /**
+         * Render Katalog Produk berdasarkan pencarian dan kategori
+         */
+        function renderCatalog(resetPagination = true) {
+            if (resetPagination) {
+                visibleLimit = PAGE_SIZE;
+            }
+
+            const grid = document.getElementById('catalog-grid');
+            const emptyState = document.getElementById('empty-state');
+            const showingCount = document.getElementById('showing-count');
+            const filteredTotalCount = document.getElementById('filtered-total-count');
+            const loadMoreContainer = document.getElementById('load-more-container');
+            const remainingCountEl = document.getElementById('remaining-count');
+
+            const filtered = getFilteredProducts();
+            const itemsToShow = filtered.slice(0, visibleLimit);
+
+            showingCount.textContent = itemsToShow.length;
+            filteredTotalCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                loadMoreContainer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            if (filtered.length > visibleLimit) {
+                loadMoreContainer.classList.remove('hidden');
+                remainingCountEl.textContent = filtered.length - visibleLimit;
+            } else {
+                loadMoreContainer.classList.add('hidden');
+            }
+
+            grid.innerHTML = itemsToShow.map(item => {
+                const imgUrl = getDinoWebImageUrl(item.name);
+                const googleUrl = getGoogleImagesSearchUrl(item.name);
+
+                return `
+                    <article class="dino-card ${item.cardClass} rounded-2xl p-3 sm:p-4 flex flex-col justify-between group">
+                        <div>
+                            <!-- Top Badge & Google Images Link -->
+                            <div class="flex items-center justify-between gap-1 mb-2.5">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${item.badgeClass}">
+                                    ${item.tierLabel}
+                                </span>
+                                <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" title="Lihat foto ${item.name} di Google"
+                                   class="w-6 h-6 rounded-md bg-slate-800/90 hover:bg-cyan-400 text-slate-300 hover:text-slate-950 flex items-center justify-center text-[11px] transition">
+                                    <i class="fa-brands fa-google"></i>
+                                </a>
+                            </div>
+
+                            <!-- Dino Image Container (Click to Preview) -->
+                            <div onclick="openPreviewModal('${item.id}')"
+                                 class="cursor-pointer w-full h-28 sm:h-36 rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-hidden relative mb-3">
+                                <img src="${imgUrl}"
+                                     alt="${item.name}"
+                                     loading="lazy"
+                                     onerror="handleImageError(this, '${item.name.replace(/'/g, "\\'")}', ${item.price})"
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                <div class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-[9px] text-cyan-300 opacity-0 group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-expand mr-0.5"></i>Zoom
+                                </div>
+                            </div>
+
+                            <!-- Title & Price -->
+                            <h3 class="font-bold text-sm sm:text-base text-white line-clamp-1 group-hover:text-cyan-300 transition" title="${item.name}">
+                                ${item.name}
+                            </h3>
+                            <div class="font-tek font-extrabold text-sm sm:text-base ${item.priceClass} mt-0.5">
+                                ${formatRupiah(item.price)}
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-3.5 pt-3 border-t border-slate-800/80 flex flex-col gap-2">
+                            <button onclick="addToCart('${item.id}')"
+                                    class="w-full py-2 px-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>+ Keranjang</span>
+                            </button>
+                            <button onclick="directOrder('${item.id}')"
+                                    class="w-full py-2 px-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/35 font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Beli Langsung</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function loadMoreItems() {
+            visibleLimit += PAGE_SIZE;
+            renderCatalog(false);
+        }
+
+        /**
+         * Modal Pratinjau Foto & Tautan Google
+         */
+        function openPreviewModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('preview-modal');
+            const badge = document.getElementById('preview-tier-badge');
+            const img = document.getElementById('preview-img');
+            const title = document.getElementById('preview-title');
+            const price = document.getElementById('preview-price');
+            const googleLink = document.getElementById('preview-google-link');
+            const addBtn = document.getElementById('preview-add-btn');
+
+            badge.textContent = product.tierLabel;
+            badge.className = `px-2.5 py-1 rounded-lg text-xs font-bold uppercase border ${product.badgeClass}`;
+            img.src = getDinoWebImageUrl(product.name);
+            img.alt = product.name;
+            title.textContent = product.name;
+            price.textContent = formatRupiah(product.price);
+            googleLink.href = getGoogleImagesSearchUrl(product.name);
+
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closePreviewModal();
+            };
+
+            modal.classList.remove('hidden');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.add('hidden');
+        }
+
+        /**
+         * Filter Tier Harga
+         */
+        function setTierFilter(tier) {
+            activeTier = tier;
+
+            document.querySelectorAll('.tier-btn').forEach(btn => {
+                btn.className = 'tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/90 text-slate-300 border-slate-700 hover:border-cyan-400/50';
+            });
+
+            const activeBtn = document.getElementById(`tier-btn-${tier}`);
+            const activeStyles = {
+                'all': 'bg-cyan-400 text-slate-950 border-cyan-400 shadow-md shadow-cyan-400/20',
+                '10000': 'bg-cyan-400 text-slate-950 border-cyan-400 shadow-md shadow-cyan-400/20',
+                '15000': 'bg-sky-400 text-slate-950 border-sky-400 shadow-md shadow-sky-400/20',
+                '20000': 'bg-purple-500 text-white border-purple-400 shadow-md shadow-purple-500/25',
+                '25000': 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-500/25',
+                '30000': 'bg-amber-400 text-slate-950 border-amber-400 shadow-md shadow-amber-400/25'
+            };
+
+            activeBtn.className = `tier-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition ${activeStyles[tier] || activeStyles['all']}`;
+            renderCatalog(true);
+        }
+
+        /**
+         * Filter Sub-Tag Varian
+         */
+        function setSubTag(tag) {
+            activeSubTag = tag;
+
+            document.querySelectorAll('.subtag-btn').forEach(btn => {
+                btn.className = 'subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition';
+            });
+
+            const activeBtn = document.getElementById(`subtag-${tag}`);
+            if (activeBtn) {
+                activeBtn.className = 'subtag-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition';
+            }
+
+            renderCatalog(true);
+        }
+
+        /**
+         * Pencarian Real-Time
+         */
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+            renderCatalog(true);
+        });
+
+        function clearSearch() {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCatalog(true);
+        }
+
+        function resetFilters() {
+            clearSearch();
+            setSubTag('all');
+            setTierFilter('all');
+        }
+
+        /**
+         * Tambah Item ke Keranjang
+         */
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            cart[productId] = (cart[productId] || 0) + 1;
+            updateCartUI();
+            showToast(`${product.name} ditambahkan ke keranjang!`);
+        }
+
+        /**
+         * Ubah Jumlah Item di Keranjang
+         */
+        function updateItemQty(productId, delta) {
+            if (!cart[productId]) return;
+            cart[productId] += delta;
+            if (cart[productId] <= 0) {
+                delete cart[productId];
+            }
+            updateCartUI();
+        }
+
+        /**
+         * Kosongkan Keranjang
+         */
+        function clearCart() {
+            cart = {};
+            updateCartUI();
+            showToast("Keranjang dikosongkan");
+        }
+
+        /**
+         * Perbarui Tampilan UI Keranjang & Badge
+         */
+        function updateCartUI() {
+            const cartIds = Object.keys(cart);
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            cartIds.forEach(id => {
+                const product = PRODUCTS.find(p => p.id === id);
+                if (product) {
+                    const qty = cart[id];
+                    totalQty += qty;
+                    totalPrice += product.price * qty;
+                }
+            });
+
+            // Update Badge & Floating Bar
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('floating-qty').textContent = totalQty;
+            document.getElementById('floating-total').textContent = formatRupiah(totalPrice);
+
+            const floatingBar = document.getElementById('floating-cart-bar');
+            if (totalQty > 0) {
+                floatingBar.classList.remove('hidden');
+            } else {
+                floatingBar.classList.add('hidden');
+            }
+
+            // Update Daftar Item di Drawer Keranjang
+            const listContainer = document.getElementById('cart-items-list');
+            const formSection = document.getElementById('checkout-form-section');
+            const footerSection = document.getElementById('cart-footer');
+
+            if (cartIds.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="py-12 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 text-xl mb-3">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-300">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-500 mt-1">Pilih dinosaurus dari katalog untuk mulai order.</p>
+                    </div>
+                `;
+                formSection.classList.add('hidden');
+                footerSection.classList.add('hidden');
+                return;
+            }
+
+            formSection.classList.remove('hidden');
+            footerSection.classList.remove('hidden');
+
+            document.getElementById('cart-total-qty').textContent = `${totalQty} Dino`;
+            document.getElementById('cart-total-price').textContent = formatRupiah(totalPrice);
+
+            listContainer.innerHTML = cartIds.map(id => {
+                const product = PRODUCTS.find(p => p.id === id);
+                const qty = cart[id];
+                const subtotal = product.price * qty;
+
+                return `
+                    <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${product.badgeClass}">${product.tierLabel}</span>
+                                <h4 class="font-bold text-sm text-white truncate">${product.name}</h4>
+                            </div>
+                            <div class="text-xs text-slate-400 mt-1">
+                                ${formatRupiah(product.price)} x ${qty} = <span class="text-cyan-300 font-semibold">${formatRupiah(subtotal)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Qty Stepper -->
+                        <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                            <button onclick="updateItemQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs flex items-center justify-center transition">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <span class="w-6 text-center font-tek font-bold text-xs text-white">${qty}</span>
+                            <button onclick="updateItemQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-cyan-500/20 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 text-xs flex items-center justify-center transition">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Buka / Tutup Drawer Keranjang
+         */
+        function toggleCart(show) {
+            const modal = document.getElementById('cart-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        /**
+         * Beli Langsung 1 Jenis Dino ke WhatsApp
+         */
+        function directOrder(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const message = [
+                `Halo Admin *${STORE_NAME}*! 👋`,
+                `Saya ingin order Dino ARK: Ultimate Mobile Edition:`,
+                ``,
+                `🦖 *${product.name}* (${product.tierLabel})`,
+                `• Jumlah: 1x`,
+                `• Harga: ${formatRupiah(product.price)}`,
+                ``,
+                `*Total Pembayaran: ${formatRupiah(product.price)}*`,
+                ``,
+                `Mohon info metode pembayaran & proses transaksinya ya Admin. Terima kasih!`
+            ].join('\n');
+
+            const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Checkout Seluruh Isi Keranjang ke WhatsApp
+         */
+        function checkoutWhatsApp() {
+            const cartIds = Object.keys(cart);
+            if (cartIds.length === 0) return;
+
+            const ign = document.getElementById('input-ign').value.trim();
+            const notes = document.getElementById('input-notes').value.trim();
+
+            let totalQty = 0;
+            let totalPrice = 0;
+            const itemLines = [];
+
+            cartIds.forEach((id, index) => {
+                const product = PRODUCTS.find(p => p.id === id);
+                if (product) {
+                    const qty = cart[id];
+                    const subtotal = product.price * qty;
+                    totalQty += qty;
+                    totalPrice += subtotal;
+                    itemLines.push(`${index + 1}. *${product.name}* (${product.tierLabel}) — ${qty}x (${formatRupiah(subtotal)})`);
+                }
+            });
+
+            const messageParts = [
+                `Halo Admin *${STORE_NAME}*! 👋`,
+                `Saya mau order Dino ARK: Ultimate Mobile Edition dengan rincian berikut:`,
+                ``,
+                `*DAFTAR PESANAN:*`,
+                ...itemLines,
+                ``,
+                `📦 *Total Item:* ${totalQty} Dino`,
+                `💰 *Total Harga:* ${formatRupiah(totalPrice)}`
+            ];
+
+            if (ign) {
+                messageParts.push(`🎮 *Server / IGN:* ${ign}`);
+            }
+            if (notes) {
+                messageParts.push(`📝 *Catatan Custom:* ${notes}`);
+            }
+
+            messageParts.push(``, `Mohon diproses ya Admin. Terima kasih! 🙏`);
+
+            const finalMessage = messageParts.join('\n');
+            const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(finalMessage)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Notifikasi Toast Singkat
+         */
+        function showToast(text) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/50 text-white text-xs font-semibold shadow-xl flex items-center gap-2 transition-all duration-300 translate-x-4 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-cyan-400"></i><span>${text}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /**
+         * Inisialisasi saat halaman dimuat
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('stat-total').textContent = PRODUCTS.length;
+            document.getElementById('count-all').textContent = PRODUCTS.length;
+            document.getElementById('count-10000').textContent = TIER_10K.length;
+            document.getElementById('count-15000').textContent = TIER_15K.length;
+            document.getElementById('count-20000').textContent = TIER_20K.length;
+            document.getElementById('count-25000').textContent = TIER_25K.length;
+            document.getElementById('count-30000').textContent = TIER_30K.length;
+
+            renderCatalog(true);
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
